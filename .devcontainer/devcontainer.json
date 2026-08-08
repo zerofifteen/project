@@ -1,0 +1,40 @@
+{
+  "name": "project-devcontainer",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:24-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/go:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "golang.go",
+        "ms-python.python",
+        "ms-python.pylint",
+        "ms-vscode-remote.remote-wsl",
+        "eamodio.gitlens",
+        "usernamehw.errorlens",
+        "ms-azuretools.vscode-docker",
+        "christian-kohler.path-intellisense",
+        "wayou.vscode-todo-highlight",
+        "pkief.material-icon-theme",
+        "koihik.vscode-lua-format",
+        "sumneko.lua",
+        "openai.chatgpt",
+        "anthropic.claude-code"
+      ]
+    }
+  },
+  "runArgs": ["--name=project-devcontainer"],
+  "mounts": [
+    "source=${localWorkspaceFolderBasename}-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
+  ],
+  "postCreateCommand": "sudo chown node:node node_modules && pnpm install && python3 -m pip install --user pipx && python3 -m pipx install graphifyy",
+  "remoteUser": "node"
+}
